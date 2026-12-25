@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Glowtail: catch fireflies, grow your light</title>
+  <meta name="description" content="A night-garden arcade game. Guide a glowworm, catch fireflies and don't crash. Browser version and C++ console version.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b1420'/><circle cx='9' cy='20' r='5' fill='%235f9e3f'/><circle cx='17' cy='18' r='6' fill='%2394d353'/><circle cx='24' cy='13' r='6' fill='%23d9ff7a'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <h1>Glow<span>tail</span></h1>
+      <p>Catch fireflies. Grow your light. Don't crash.</p>
+    </header>
+
+    <div class="hud" aria-live="polite">
+      <div><small>Score</small><b id="score">0</b></div>
+      <div><small>Best</small><b id="best">0</b></div>
+      <div><small>Length</small><b id="length">1</b></div>
+      <div class="hud-actions">
+        <button type="button" id="pauseBtn">Pause</button>
+        <button type="button" id="soundBtn" aria-pressed="true">Sound on</button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <canvas id="board" aria-label="Game board"></canvas>
+      <div class="overlay" id="overlay">
+        <h2 id="overlayTitle">Ready?</h2>
+        <p id="overlayText">Arrow keys, WASD, swipe, or the pad below.</p>
+        <button type="button" class="primary" id="playBtn">Play</button>
+      </div>
+    </div>
+
+    <div class="pad" id="pad" aria-label="Direction pad">
+      <button type="button" data-dir="up" aria-label="Up">▲</button>
+      <button type="button" data-dir="left" aria-label="Left">◀</button>
+      <button type="button" data-dir="down" aria-label="Down">▼</button>
+      <button type="button" data-dir="right" aria-label="Right">▶</button>
+    </div>
+
+    <section class="settings" aria-label="Game settings">
+      <label>Garden
+        <select id="level">
+          <option value="meadow">Open meadow (classic)</option>
+          <option value="stones">Stepping stones</option>
+          <option value="hedges">Twin hedges</option>
+          <option value="crossing">Crossroads</option>
+        </select>
+      </label>
+      <label>Walls
+        <select id="walls">
+          <option value="solid">Stone (crash)</option>
+          <option value="wrap">Mist (teleport)</option>
+        </select>
+      </label>
+      <label>Speed
+        <select id="speed">
+          <option value="calm">Calm</option>
+          <option value="lively" selected>Lively</option>
+          <option value="frantic">Frantic</option>
+        </select>
+      </label>
+      <label>Board
+        <select id="size">
+          <option value="classic">Wide, 50 × 25</option>
+          <option value="pocket">Pocket, 22 × 26</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="about">
+      <h2>How to play</h2>
+      <ul>
+        <li>Each firefly is worth <b>10 points</b> and makes you one segment longer.</li>
+        <li>Every fifth firefly calls a <b>golden moth</b>: 50 points if you reach it before it leaves.</li>
+        <li>The glowworm speeds up every five fireflies. Walls, rocks and your own body end the run.</li>
+        <li><kbd>P</kbd> or <kbd>Space</kbd> pauses, <kbd>R</kbd> restarts, <kbd>M</kbd> mutes.</li>
+      </ul>
+
+      <h2>Get the C++ console version</h2>
+      <p>The same game, written in C++ for the Windows terminal: board, coordinates, a glowworm class, food, collisions, score and a saved high score.</p>
+      <p><a class="download" href="glowtail-cpp.zip" download>Download C++ source (.zip)</a></p>
+    </section>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

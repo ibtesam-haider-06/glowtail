@@ -1,0 +1,35 @@
+GLOWTAIL for MacBook - a snake-style console game in C++
+Works on Apple chip (M1 and newer) and Intel Macs, macOS 11 or newer.
+
+PLAY THE GAME
+  1. Double-click the zip. A folder called Glowtail-Mac appears.
+  2. Open the folder and double-click "Play Glowtail.command".
+  3. macOS will block it the first time, because the game is not from the App Store.
+     Click "Done", then open  Apple menu > System Settings > Privacy & Security,
+     scroll down and click "Open Anyway". Only do this if you trust who sent it.
+  4. Double-click "Play Glowtail.command" again. macOS may ask once more for the
+     game itself ("glowtail"); allow it the same way.
+  5. Press W, A, S or D to start. If it says the window is too small, make it bigger.
+
+IF IT STILL DOES NOT START: build it on your Mac
+  1. Open Terminal (press Cmd+Space, type Terminal, press Return).
+  2. Type  xcode-select --install  and press Return. Finish the Apple installer.
+  3. In Terminal type  bash  and a space, drag "build-mac.command" into the
+     window, then press Return. The game is compiled and starts.
+     After that, "Play Glowtail.command" uses your own copy.
+
+CONTROLS
+  W A S D or arrow keys   Move
+  P                       Pause
+  T                       Solid walls / teleport walls
+  R                       Restart
+  Q                       Quit
+
+SOURCE CODE
+  main_mac.cpp               Main file: keyboard, drawing, game loop, high score
+  game.h, game.cpp           Rules of the game
+  glowworm.h, glowworm.cpp   The player
+  firefly.h, firefly.cpp     The food
+  point.h                    One cell on the board
+  config.h                   Board size, points and speed
+  tests.cpp                  Separate program that checks the rules
