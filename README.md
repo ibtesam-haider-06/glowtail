@@ -1,4 +1,10 @@
-# Glowtail
+# Glowtail Snake Game
+
+| Name | Enrollment |
+|---|---|
+| Ibtesam Haider Cheema | 02-136232-020 |
+
+BS Artificial Intelligence, Bahria University Karachi Campus · **[Project report (PDF)](<Glowtail Snake Game - Ibtesam Haider Cheema - 02-136232-020.pdf>)**
 
 Guide a glowworm through a night garden. Catch fireflies, grow longer, and
 don't crash into the walls or yourself.
